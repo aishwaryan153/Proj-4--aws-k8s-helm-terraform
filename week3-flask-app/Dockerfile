@@ -2,8 +2,11 @@
 # ==========================================
 # STAGE 1: BUILD DEPENDENCIES
 # ==========================================
-
 FROM python:3.12-slim AS builder
+
+RUN apt-get update && \
+    apt-get upgrade -y && \
+    rm -rf /var/lib/apt/lists/*
 
 WORKDIR /build
 
@@ -20,8 +23,11 @@ RUN ls -lh /wheels
 # ==========================================
 # STAGE 2: PRODUCTION RUNTIME
 # ==========================================
-
 FROM python:3.12-slim AS runtime
+
+RUN apt-get update && \
+    apt-get upgrade -y && \
+    rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
